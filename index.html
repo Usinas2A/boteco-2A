@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3ª Edição do Boteco 2A</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f2f2f2;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .envelope {
+      position: relative;
+      width: 90%;
+      max-width: 450px;
+      height: 280px;
+      background-color: #111;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      overflow: hidden;
+      transition: height 0.5s ease-in-out;
+    }
+
+    .envelope.aberto {
+      height: 620px;
+    }
+
+    @media (min-width: 768px) {
+      .envelope {
+        width: 500px;
+        height: 300px;
+      }
+      .envelope.aberto {
+        height: 670px;
+      }
+    }
+
+    .selo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #FFD700;
+      color: #111;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      z-index: 3;
+    }
+
+    .selo:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .selo.oculto {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .carta {
+      position: absolute;
+      bottom: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #fff;
+      border-radius: 12px 12px 0 0;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+      transition: bottom 1s ease-in-out;
+      overflow-y: auto;
+    }
+
+    .envelope.aberto .carta {
+      bottom: 0;
+    }
+
+    .logo {
+      width: 150px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #111;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #333;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 5px 0;
+    }
+
+    .botao {
+      display: inline-block;
+      margin-top: 15px;
+      background-color: #FFD700;
+      color: #111;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    .botao:hover {
+      background-color: #e6c200;
+    }
+
+    .banner {
+      width: 100%;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope" id="envelope">
+    <div class="selo" id="selo">2A</div>
+    <div class="carta">
+      <img class="logo" src="https://usinas2a.com.br/wp-content/uploads/2023/02/logo-menu-site.png" alt="Logo Usinas 2A">
+      <h1>3ª Edição do Boteco 2A</h1>
+      <p><strong>Estar com você é uma alegria!</strong><br>Depois de tanto asfalto, finalmente festa!</p>
+      <p><em>Um dia de celebração, com boa música, comida, alegria e muita energia entre amigos e colaboradores da Usinas 2A.</em></p>
+      <p>📅 <strong>Data:</strong> 06/12<br>🕛 <strong>Horário:</strong> A partir das 12h</p>
+      <p>📍 <strong>Local:</strong> Sítio Família do Juares<br>
+      Estr. do Itapeti das Furnas, 4000 - Pedreira, Mogi das Cruzes - SP<br>
+      ☎️ (11) 99615-4349</p>
+      <a class="botao" href="https://maps.app.goo.gl/mh73sEJTuotoYmmg6" target="_blank">Ver Local no Google Maps</a>
+      <img class="banner" src="https://lh3.googleusercontent.com/p/AF1QipPT9u4EkYmb66IqUbGpzK2qnyIFyuw_2pe9DxQ4=w1080-h720-k-no" alt="Local da Festa">
+    </div>
+  </div>
+
+  <script>
+    const selo = document.getElementById('selo');
+    const envelope = document.getElementById('envelope');
+    selo.addEventListener('click', () => {
+      selo.classList.add('oculto');
+      envelope.classList.add('aberto');
+    });
+  </script>
+</body>
+</html>
